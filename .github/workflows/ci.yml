@@ -32,26 +32,26 @@ jobs:
       - name: Test
         run: pytest --cov=orderkiet --cov-fail-under=90
 
-release:
-  name: Build and attach release artifacts
-  needs: test
-  if: github.event_name == 'release'
-  runs-on: ubuntu-latest
-  permissions: 
-    contents: write
-  steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-python@v5
-      with:
-        python-version: "3.12"
-    - name: Build wheel and sdist
-      run: |
-        pip install build
-        python -m build
-    - name: Upload to the Github Release
-      env:
-        GH_TOKEN: ${{ github.token }}
-      run: gh release upload "${{ github.event.release.tag_name }}" dist/* --clobber
+  release:
+    name: Build and attach release artifacts
+    needs: test
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions: 
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build wheel and sdist
+        run: |
+          pip install build
+          python -m build
+      - name: Upload to the Github Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/* --clobber
 
 
 
