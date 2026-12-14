@@ -30,7 +30,7 @@ jobs:
       - name: Lint
         run: ruff check .
       - name: Test
-        run: pytest --cov=orderkiet --cov-fail-under=90
+        run: pytest --cov=orderkit --cov-fail-under=90
 
   release:
     name: Build and attach release artifacts
